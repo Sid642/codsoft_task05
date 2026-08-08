@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card form-card">
+    <h3>Upload Image or Video</h3>
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        <div>
+            <label>Upload Image</label>
+            <input type="file" name="image" accept="image/*" />
+            <button type="submit" class="btn-primary">Process Image</button>
+        </div>
+    </form>
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        <div>
+            <label>Upload Video</label>
+            <input type="file" name="video" accept="video/*" />
+            <button type="submit" class="btn-primary">Process Video</button>
+        </div>
+    </form>
+    {% if result_image %}
+    <div class="result-preview">
+        <h4>Processed Image</h4>
+        <img src="{{ url_for('processed_file', filename=result_image) }}" alt="Processed" />
+        <p>Detected: {{ detected }} | Recognized: {{ recognized }}</p>
+    </div>
+    {% endif %}
+    {% if processed_video %}
+    <div class="result-preview">
+        <h4>Processed Video</h4>
+        <video controls src="{{ url_for('processed_file', filename=processed_video) }}"></video>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

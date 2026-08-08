@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card form-card">
+    <h3>Register a New Face</h3>
+    <form method="post" enctype="multipart/form-data" id="registerForm">
+        <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="name" placeholder="Enter full name" required />
+        </div>
+
+        <div class="registration-mode-selector">
+            <label>Choose Face Input Method</label>
+            <div class="tab-buttons">
+                <button type="button" id="btnModeCamera" class="tab-btn active" onclick="switchMode('camera')">
+                    📷 Capture from Camera
+                </button>
+                <button type="button" id="btnModeUpload" class="tab-btn" onclick="switchMode('upload')">
+                    📁 Upload Image File
+                </button>
+            </div>
+        </div>
+
+        <!-- Camera Capture Section -->
+        <div id="cameraSection" class="input-section">
+            <div class="camera-container">
+                <video id="webcamVideo" autoplay playsinline muted style="display:none;"></video>
+                <img id="capturedPreview" alt="Captured Face Preview" style="display:none;" />
+                <canvas id="snapshotCanvas" style="display:none;"></canvas>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                    <p>Camera is currently off. Click <strong>Start Camera</strong> to begin.</p>
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <button type="button" id="btnStartCam" class="btn-secondary" onclick="startRegisterCamera()">Start Camera</button>
+                <button type="button" id="btnCapture" class="btn-primary" onclick="capturePhoto()" style="display:none;">📸 Take Snapshot</button>
+                <button type="button" id="btnRetake" class="btn-secondary" onclick="retakePhoto()" style="display:none;">🔄 Retake</button>
+            </div>
+            
+            <input type="hidden" name="captured_image" id="capturedImageInput" />
+            <div id="cameraStatus" class="status-msg"></div>
+        </div>
+
+        <!-- File Upload Section -->
+        <div id="uploadSection" class="input-section" style="display:none;">
+            <div class="form-group">
+                <label for="imageFile">Select Face Image</label>
+                <input type="file" id="imageFile" name="image" accept="image/*" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-submit">Register Face</button>
+    </form>
+</div>
+
+<script>
+let mediaStream = null;
+
+function switchMode(mode) {
+    const cameraSec = document.getElementById('cameraSection');
+    const uploadSec = document.getElementById('uploadSection');
+    const btnCam = document.getElementById('btnModeCamera');
+    const btnUp = document.getElementById('btnModeUpload');
+    const imageFileInput = document.getElementById('imageFile');
+
+    if (mode === 'camera') {
+        cameraSec.style.display = 'block';
+        uploadSec.style.display = 'none';
+        btnCam.classList.add('active');
+        btnUp.classList.remove('active');
+        imageFileInput.value = '';
+    } else {
+        cameraSec.style.display = 'none';
+        uploadSec.style.display = 'block';
+        btnUp.classList.add('active');
+        btnCam.classList.remove('active');
+        stopRegisterCamera();
+        document.getElementById('capturedImageInput').value = '';
+    }
+}
+
+async function startRegisterCamera() {
+    const video = document.getElementById('webcamVideo');
+    const placeholder = document.getElementById('cameraPlaceholder');
+    const btnStart = document.getElementById('btnStartCam');
+    const btnCapture = document.getElementById('btnCapture');
+    const statusMsg = document.getElementById('cameraStatus');
+
+    try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ 
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } 
+        });
+        video.srcObject = mediaStream;
+        video.style.display = 'block';
+        placeholder.style.display = 'none';
+        btnStart.style.display = 'none';
+        btnCapture.style.display = 'inline-block';
+        statusMsg.innerText = "Camera ready. Position your face in front of the camera.";
+        statusMsg.className = "status-msg info";
+    } catch (err) {
+        console.error("Camera access error:", err);
+        statusMsg.innerText = "Unable to access camera: " + err.message + ". Please check browser permissions or use file upload.";
+        statusMsg.className = "status-msg error";
+    }
+}
+
+function stopRegisterCamera() {
+    if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+    }
+    const video = document.getElementById('webcamVideo');
+    video.srcObject = null;
+    video.style.display = 'none';
+    document.getElementById('cameraPlaceholder').style.display = 'flex';
+    document.getElementById('btnStartCam').style.display = 'inline-block';
+    document.getElementById('btnCapture').style.display = 'none';
+    document.getElementById('btnRetake').style.display = 'none';
+}
+
+function capturePhoto() {
+    const video = document.getElementById('webcamVideo');
+    const canvas = document.getElementById('snapshotCanvas');
+    const preview = document.getElementById('capturedPreview');
+    const hiddenInput = document.getElementById('capturedImageInput');
+    const btnCapture = document.getElementById('btnCapture');
+    const btnRetake = document.getElementById('btnRetake');
+    const statusMsg = document.getElementById('cameraStatus');
+
+    if (!video.srcObject) return;
+
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+    hiddenInput.value = dataUrl;
+
+    preview.src = dataUrl;
+    preview.style.display = 'block';
+    video.style.display = 'none';
+
+    btnCapture.style.display = 'none';
+    btnRetake.style.display = 'inline-block';
+
+    statusMsg.innerText = "Photo captured successfully! Ready to submit.";
+    statusMsg.className = "status-msg success";
+}
+
+function retakePhoto() {
+    const video = document.getElementById('webcamVideo');
+    const preview = document.getElementById('capturedPreview');
+    const hiddenInput = document.getElementById('capturedImageInput');
+    const btnCapture = document.getElementById('btnCapture');
+    const btnRetake = document.getElementById('btnRetake');
+    const statusMsg = document.getElementById('cameraStatus');
+
+    hiddenInput.value = '';
+    preview.style.display = 'none';
+    video.style.display = 'block';
+
+    btnCapture.style.display = 'inline-block';
+    btnRetake.style.display = 'none';
+
+    statusMsg.innerText = "Camera ready. Click 'Take Snapshot' when ready.";
+    statusMsg.className = "status-msg info";
+}
+
+// Auto-cleanup camera stream if user navigates away
+window.addEventListener('beforeunload', stopRegisterCamera);
+</script>
+{% endblock %}

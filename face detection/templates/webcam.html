@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card webcam-card">
+    <h3>Live Webcam Recognition</h3>
+    <div class="video-frame">
+        <img id="webcamStream" src="{{ url_for('video_feed') }}" alt="Webcam feed" />
+    </div>
+    <div class="webcam-actions">
+        <button class="btn-primary" onclick="startCamera()">Start Camera</button>
+        <button class="btn-secondary" onclick="stopCamera()">Stop Camera</button>
+    </div>
+</div>
+{% endblock %}

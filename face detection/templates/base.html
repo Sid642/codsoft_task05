@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Face Detection and Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body class="theme-dark">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>FaceAI</h1>
+                <span>Recognition System</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('register') }}" class="nav-link">Register Face</a>
+                <a href="{{ url_for('users') }}" class="nav-link">Users</a>
+                <a href="{{ url_for('upload_image') }}" class="nav-link">Upload Image</a>
+                <a href="{{ url_for('upload_video') }}" class="nav-link">Upload Video</a>
+                <a href="{{ url_for('webcam') }}" class="nav-link">Webcam</a>
+            </nav>
+            <div class="theme-switcher">
+                <button id="toggleTheme">Toggle Dark Mode</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h2>{{ title if title else 'AI Face Detection and Recognition System' }}</h2>
+                    <p class="subtitle">Modern computer vision with Python, Flask, OpenCV, and face recognition.</p>
+                </div>
+            </header>
+            <section class="content">{% block content %}{% endblock %}</section>
+        </main>
+    </div>
+</body>
+</html>

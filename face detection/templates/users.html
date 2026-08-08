@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card users-card">
+    <h3>Registered Users</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Registered At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.registered_at }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('delete_user_route', user_id=user.id) }}">
+                        <button class="btn-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

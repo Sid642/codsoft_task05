@@ -1,0 +1,359 @@
+:root {
+    color-scheme: dark;
+    --bg: #061018;
+    --surface: rgba(18, 32, 57, 0.92);
+    --surface-strong: rgba(13, 23, 42, 0.98);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f4f7ff;
+    --muted: #9bb0d3;
+    --primary: #7c5cff;
+    --accent: #22d3ee;
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top, #1f3a74 0%, #061018 30%, #03060f 100%);
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, rgba(10, 25, 60, 0.98), rgba(6, 10, 29, 0.98));
+    padding: 32px 24px;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -0.04em;
+}
+
+.brand span {
+    color: var(--accent);
+    font-size: 0.95rem;
+}
+
+.nav-menu {
+    margin-top: 32px;
+    display: grid;
+    gap: 14px;
+}
+
+.nav-link {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    background: rgba(124, 92, 255, 0.18);
+}
+
+.main-content {
+    padding: 32px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.glass-card {
+    background: rgba(8, 17, 38, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    border-radius: 28px;
+    padding: 28px;
+}
+
+.hero-card {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 28px;
+    margin-bottom: 24px;
+}
+
+.hero-copy h1 {
+    margin-top: 0;
+    font-size: clamp(2.4rem, 3vw, 3.4rem);
+}
+
+.card-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.feature-card {
+    background: rgba(15, 28, 55, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 20px;
+}
+
+.metric-card {
+    margin-bottom: 18px;
+}
+
+.metric-card span {
+    display: block;
+    color: var(--muted);
+}
+
+.metric-card strong {
+    font-size: 2rem;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dashboard-card {
+    padding: 24px;
+}
+
+.form-card,
+.users-card,
+.webcam-card {
+    margin-bottom: 24px;
+}
+
+form {
+    display: grid;
+    gap: 16px;
+}
+
+label {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="file"] {
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(12, 20, 39, 0.9);
+    color: var(--text);
+    padding: 14px 16px;
+    width: 100%;
+}
+
+button {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7c5cff, #22d3ee);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: #ff5b7f;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 16px 12px;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tbody td {
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.result-preview {
+    margin-top: 24px;
+}
+
+.result-preview img,
+.result-preview video {
+    max-width: 100%;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.video-frame {
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0b1a34;
+}
+
+.video-frame img {
+    width: 100%;
+    display: block;
+}
+
+.webcam-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+/* Registration Camera Capture Styles */
+.registration-mode-selector {
+    margin-bottom: 8px;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(124, 92, 255, 0.15);
+    color: var(--text);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(34, 211, 238, 0.3));
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(34, 211, 238, 0.2);
+}
+
+.camera-container {
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #091322;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    position: relative;
+}
+
+.camera-container video,
+.camera-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.camera-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+}
+
+.camera-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.status-msg {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+.status-msg.info {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.status-msg.success {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.status-msg.error {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+
+.btn-submit {
+    margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card,
+    .grid-2,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        padding: 24px 16px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-card glass-card">
+    <div class="hero-copy">
+        <h1>AI Face Detection and Recognition System</h1>
+        <p>Detect, recognize, and manage face identities across images, webcam, and video uploads with a polished dashboard.</p>
+        <div class="card-grid">
+            <div class="feature-card">
+                <h3>Face Detection</h3>
+                <p>Detect faces in photos, webcam streams, and videos with bounding boxes and confidence.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Face Recognition</h3>
+                <p>Register users, save face encodings, and recognize known people in real time.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Webcam Live</h3>
+                <p>Live webcam preview with recognition, label overlay, and responsive UI.</p>
+            </div>
+        </div>
+    </div>
+    <div class="hero-metrics">
+        <div class="metric-card glass-card">
+            <span>Total Users</span>
+            <strong>{{ summary.total_users }}</strong>
+        </div>
+        <div class="metric-card glass-card">
+            <span>Events Today</span>
+            <strong>{{ summary.events_today }}</strong>
+        </div>
+        <div class="metric-card glass-card">
+            <span>Unknown Faces</span>
+            <strong>{{ stats.unknown_faces }}</strong>
+        </div>
+    </div>
+</div>
+<div class="grid-2">
+    <div class="glass-card">
+        <h3>Technology Stack</h3>
+        <ul>
+            <li>Python, Flask, OpenCV</li>
+            <li>face_recognition, dlib</li>
+            <li>SQLite storage</li>
+            <li>Responsive modern UI</li>
+        </ul>
+    </div>
+    <div class="glass-card">
+        <h3>Team</h3>
+        <ul>
+            <li>AI Engineer</li>
+            <li>Computer Vision Expert</li>
+            <li>Software Developer</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
